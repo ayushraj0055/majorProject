@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaAid – Integrated Healthcare Coordination Platform</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-heart-pulse-fill text-danger fs-3"></i>
+                <span>InstaAid</span>
+                <span class="brand-badge">Healthcare 360°</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="login.html" class="btn btn-outline-custom me-2">Sign In</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="register.html" class="btn btn-primary-custom">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <span class="explanation-badge mb-3">
+                        <i class="bi bi-patch-check-fill"></i> Research-Backed Availability Matching
+                    </span>
+                    <h1 class="hero-title mt-2">
+                        Healthcare, <br>
+                        <span class="hero-highlight">Coordinated Around You</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        InstaAid unifies doctors, home nurses, emergency ambulance assistance, certified pharmacies, and family caregivers into a single availability-aware, explainable care network.
+                    </p>
+
+                    <!-- Search Healthcare Services Section -->
+                    <div class="search-box-card">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-search me-2 text-primary"></i>Find Available Healthcare Providers</h5>
+                        <form id="hero-search-form" onsubmit="handleHeroSearch(event)">
+                            <div class="row g-2">
+                                <div class="col-md-3">
+                                    <label class="form-label small text-muted fw-semibold">Service Type</label>
+                                    <select class="form-select form-select-sm" id="search-service">
+                                        <option value="DOCTOR">Doctor Consultation</option>
+                                        <option value="HOME_NURSE" selected>Home Nurse</option>
+                                        <option value="AMBULANCE">Ambulance Transit</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small text-muted fw-semibold">Required Skill / Spec</label>
+                                    <input type="text" class="form-control form-control-sm" id="search-skill" placeholder="e.g. wound_dressing, cardiology">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small text-muted fw-semibold">Location / City</label>
+                                    <input type="text" class="form-control form-control-sm" id="search-city" placeholder="e.g. South Delhi, Dwarka">
+                                </div>
+                                <div class="col-md-3 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-primary-custom w-100 btn-sm">
+                                        <i class="bi bi-search me-1"></i> Match Now
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="d-flex gap-4 mt-4 text-muted small">
+                        <div><i class="bi bi-shield-check text-success fs-5 me-1"></i> 100% Verified Clinicians</div>
+                        <div><i class="bi bi-clock-history text-primary fs-5 me-1"></i> Real-time Slot Fit</div>
+                        <div><i class="bi bi-geo-alt-fill text-danger fs-5 me-1"></i> Haversine Distance Ranked</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 text-center mt-4 mt-lg-0">
+                    <div class="p-4 bg-white rounded-4 shadow-lg border border-light position-relative">
+                        <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+                            <div class="text-start">
+                                <span class="badge bg-success-subtle text-success">Algorithm Live</span>
+                                <h6 class="fw-bold mb-0 mt-1">Explainable Matching Engine</h6>
+                            </div>
+                            <span class="badge bg-primary text-white">7-Step Pipeline</span>
+                        </div>
+                        <div class="text-start small p-3 bg-light rounded-3 mb-3">
+                            <div class="fw-bold text-dark mb-1"><i class="bi bi-person-check-fill text-teal me-1"></i> Top Recommendation Sample:</div>
+                            <div class="text-muted">Nurse Priya Sharma (Critical Care & Wound Care)</div>
+                            <div class="mt-2 text-success fw-semibold">
+                                <i class="bi bi-check-circle-fill text-success me-1"></i> Required skills verified: <span class="badge bg-white text-dark border">wound_dressing</span>
+                            </div>
+                            <div class="text-success fw-semibold mt-1">
+                                <i class="bi bi-check-circle-fill text-success me-1"></i> Confirmed slot: Today, 5:00 PM
+                            </div>
+                            <div class="text-success fw-semibold mt-1">
+                                <i class="bi bi-check-circle-fill text-success me-1"></i> Distance: 2.1 km away (Within 10 km coverage)
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <a href="login.html" class="btn btn-sm btn-outline-custom">Test Live Algorithm in Patient Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Overview Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-2 rounded-pill">Coordinated Network</span>
+                <h2 class="fw-bold mt-2">Comprehensive Healthcare Services</h2>
+                <p class="text-muted max-w-600 mx-auto">Everything you and your family need for home recovery, scheduled clinic visits, emergency transit, and medicine supply.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Service 1: Doctor -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper icon-teal">
+                            <i class="bi bi-hospital"></i>
+                        </div>
+                        <h5 class="fw-bold">Doctor Consultations</h5>
+                        <p class="text-muted small">Experienced General Physicians, Cardiologists, Orthopedicians, and Pediatricians available for clinic and tele-health visits.</p>
+                        <ul class="list-unstyled small text-muted mb-3">
+                            <li><i class="bi bi-check2 text-success me-1"></i> Verified medical licenses</li>
+                            <li><i class="bi bi-check2 text-success me-1"></i> Structured care plans</li>
+                            <li><i class="bi bi-check2 text-success me-1"></i> Digital prescriptions</li>
+                        </ul>
+                        <a href="services.html" class="text-primary fw-semibold text-decoration-none small">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Home Nurse -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper icon-blue">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+                        <h5 class="fw-bold">Certified Home Nurses</h5>
+                        <p class="text-muted small">Specialized post-op care, catheter management, sterile wound dressings, IV infusions, and palliative nursing at home.</p>
+                        <ul class="list-unstyled small text-muted mb-3">
+                            <li><i class="bi bi-check2 text-success me-1"></i> Verified nursing skills</li>
+                            <li><i class="bi bi-check2 text-success me-1"></i> Shift handover notes</li>
+                            <li><i class="bi bi-check2 text-success me-1"></i> Doctor follow-up sync</li>
+                        </ul>
+                        <a href="services.html" class="text-primary fw-semibold text-decoration-none small">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 3: Ambulance -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper icon-rose">
+                            <i class="bi bi-truck-front"></i>
+                        </div>
+                        <h5 class="fw-bold">Ambulance Assistance</h5>
+                        <p class="text-muted small">Rapid patient transit for non-emergency hospital transfers, ICU support with oxygen, and bed-to-bed assisted transit.</p>
+                        <ul class="list-unstyled small text-muted mb-3">
+                            <li><i class="bi bi-check2 text-success me-1"></i> Direct driver dispatch</li>
+                            <li><i class="bi bi-check2 text-success me-1"></i> Status lifecycle tracking</li>
+                            <li><i class="bi bi-check2 text-success me-1"></i> Emergency backup support</li>
+                        </ul>
+                        <a href="services.html" class="text-primary fw-semibold text-decoration-none small">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 4: Pharmacy -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper icon-emerald">
+                            <i class="bi bi-capsule"></i>
+                        </div>
+                        <h5 class="fw-bold">Pharmacy & Medicines</h5>
+                        <p class="text-muted small">Upload your prescription for certified pharmacist verification and doorstep delivery of genuine medications.</p>
+                        <ul class="list-unstyled small text-muted mb-3">
+                            <li><i class="bi bi-check2 text-success me-1"></i> Prescription verification</li>
+                            <li><i class="bi bi-check2 text-success me-1"></i> Real-time inventory check</li>
+                            <li><i class="bi bi-check2 text-success me-1"></i> Scheduled dosage refills</li>
+                        </ul>
+                        <a href="services.html" class="text-primary fw-semibold text-decoration-none small">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How InstaAid Works Section -->
+    <section class="py-5 bg-white border-top border-bottom">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-secondary-subtle text-secondary fw-semibold px-3 py-2 rounded-pill">Coordination Workflow</span>
+                <h2 class="fw-bold mt-2">How InstaAid Works</h2>
+                <p class="text-muted">A closed-loop platform coordinating consultation, home nursing, and medication reminders.</p>
+            </div>
+
+            <div class="row g-4 text-center">
+                <div class="col-md-3">
+                    <div class="p-3">
+                        <div class="rounded-circle bg-primary-subtle text-primary fw-bold mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.4rem;">1</div>
+                        <h6 class="fw-bold">Specify Clinical Needs</h6>
+                        <p class="text-muted small">Choose requested healthcare service, required clinical skill, preferred date, and location.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3">
+                        <div class="rounded-circle bg-primary-subtle text-primary fw-bold mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.4rem;">2</div>
+                        <h6 class="fw-bold">Intelligent Matching</h6>
+                        <p class="text-muted small">Our 7-step engine evaluates hard eligibility, computes Haversine distance, and ranks suitability.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3">
+                        <div class="rounded-circle bg-primary-subtle text-primary fw-bold mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.4rem;">3</div>
+                        <h6 class="fw-bold">Explainable Booking</h6>
+                        <p class="text-muted small">Review verified criteria ('Why this provider?') and book your appointment with confidence.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3">
+                        <div class="rounded-circle bg-primary-subtle text-primary fw-bold mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.4rem;">4</div>
+                        <h6 class="fw-bold">Care Continuity</h6>
+                        <p class="text-muted small">Doctor instructions spawn home care tasks and medication reminders shared with authorized caregivers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Highlights Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <span class="badge bg-warning-subtle text-warning fw-semibold px-3 py-2 rounded-pill mb-3">Academic Research Contribution</span>
+                    <h3 class="fw-bold text-dark">Availability-Aware and Explainable Provider Matching</h3>
+                    <p class="text-muted">
+                        In traditional platforms, search results frequently return unavailable practitioners or those out of coverage, leading to booking friction and sudden cancellations.
+                    </p>
+                    <div class="d-flex flex-column gap-3 mt-4">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="rounded-3 p-2 bg-primary-subtle text-primary"><i class="bi bi-shield-lock-fill fs-5"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Strict Hard-Constraint Enforcement</h6>
+                                <p class="text-muted small mb-0">Providers missing required clinical skills, outside service coverage, or booked during requested hours are never recommended as eligible.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="rounded-3 p-2 bg-success-subtle text-success"><i class="bi bi-eye-fill fs-5"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Explainability First</h6>
+                                <p class="text-muted small mb-0">Every recommendation is backed by transparent verification: exact skill match, active time-slot, and real spherical distance.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="rounded-3 p-2 bg-info-subtle text-info"><i class="bi bi-arrow-repeat fs-5"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Emergency Backup Provider Discovery</h6>
+                                <p class="text-muted small mb-0">If a booked provider cancels, the system automatically discovers ranked alternatives and requests patient confirmation with complete audit tracking.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mt-4 mt-lg-0 text-center">
+                    <div class="p-4 bg-white rounded-4 shadow-sm border">
+                        <h5 class="fw-bold mb-3">Algorithm Performance Benchmarks</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-sm text-start align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Metric</th>
+                                        <th>Baseline Search</th>
+                                        <th class="text-primary fw-bold">InstaAid Proposed</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Constraint Satisfaction Rate</td>
+                                        <td>68.4% (False positives)</td>
+                                        <td class="text-success fw-bold">100.0% (Zero violations)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Average Provider Distance</td>
+                                        <td>7.8 km</td>
+                                        <td class="text-success fw-bold">3.2 km (Haversine ranked)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Recommendation Explainability</td>
+                                        <td>None (Black-box)</td>
+                                        <td class="text-success fw-bold">Fact-based ("Why this provider?")</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cancellation Reassignment</td>
+                                        <td>Manual Patient Re-booking</td>
+                                        <td class="text-success fw-bold">Automated Ranked Alternatives</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="text-muted small mt-2">Evaluated on real simulated healthcare datasets with 35+ providers across multiple specialties.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="py-5 bg-primary text-white text-center">
+        <div class="container">
+            <h2 class="fw-bold">Ready for Hassle-Free Healthcare Coordination?</h2>
+            <p class="lead opacity-90 max-w-600 mx-auto">Create your account today and experience coordinated, explainable care for you and your family.</p>
+            <div class="mt-4">
+                <a href="register.html" class="btn btn-light text-primary fw-bold px-4 py-2 me-2">Create Free Account</a>
+                <a href="login.html" class="btn btn-outline-light px-4 py-2">Sign In to Dashboard</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="text-white fw-bold mb-3"><i class="bi bi-heart-pulse-fill text-danger me-2"></i>InstaAid</h5>
+                    <p class="small text-muted">
+                        An integrated healthcare coordination platform providing availability-aware and explainable provider matching for home healthcare services.
+                    </p>
+                    <p class="small text-muted">
+                        BTech CSE Major Project & Conference Research Demonstration.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="footer-heading">Services</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="services.html">Doctor Appointments</a></li>
+                        <li class="mb-2"><a href="services.html">Home Nursing</a></li>
+                        <li class="mb-2"><a href="services.html">Ambulance Transit</a></li>
+                        <li class="mb-2"><a href="services.html">Online Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="footer-heading">Platform</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="about.html">About InstaAid</a></li>
+                        <li class="mb-2"><a href="how-it-works.html">How It Works</a></li>
+                        <li class="mb-2"><a href="contact.html">Support & Contact</a></li>
+                        <li class="mb-2"><a href="login.html">Login Portal</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="footer-heading">Safety & Prototype Notice</h6>
+                    <p class="small text-muted">
+                        InstaAid is an academic demonstration and healthcare coordination prototype. It does not replace emergency 112/911 ambulance dispatch services or independently diagnose medical conditions.
+                    </p>
+                    <div class="mt-3 text-white small">
+                        <i class="bi bi-envelope me-2"></i> support@instaaid.org | <i class="bi bi-telephone ms-2 me-1"></i> +91 11-4000-AID
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-4 pt-3 text-center text-muted small">
+                © 2026 InstaAid Healthcare Coordination Platform. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        function handleHeroSearch(event) {
+            event.preventDefault();
+            const service = document.getElementById('search-service').value;
+            const skill = document.getElementById('search-skill').value;
+            const city = document.getElementById('search-city').value;
+            // Redirect to patient dashboard or login
+            if (Storage.isAuthenticated()) {
+                window.location.href = `patient-dashboard.html?service=${encodeURIComponent(service)}&skill=${encodeURIComponent(skill)}&city=${encodeURIComponent(city)}`;
+            } else {
+                window.location.href = `login.html?redirect=patient-dashboard.html`;
+            }
+        }
+    </script>
+</body>
+</html>

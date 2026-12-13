@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account – InstaAid Healthcare Coordination Platform</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-heart-pulse-fill text-danger fs-3"></i>
+                <span>InstaAid</span>
+            </a>
+            <div class="ms-auto">
+                <span class="text-muted small me-2">Already have an account?</span>
+                <a href="login.html" class="btn btn-sm btn-outline-custom">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="auth-card mx-auto">
+                    <div class="auth-header">
+                        <div class="rounded-circle bg-primary-subtle text-primary mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 54px; height: 54px;">
+                            <i class="bi bi-person-plus-fill fs-3"></i>
+                        </div>
+                        <h3 class="fw-bold">Join InstaAid</h3>
+                        <p class="text-muted small">Register as a patient, healthcare provider, or caregiver</p>
+                    </div>
+
+                    <form id="register-form">
+                        <div class="mb-3">
+                            <label for="role" class="form-label small fw-semibold">Account Role</label>
+                            <select class="form-select" id="role" required>
+                                <option value="PATIENT" selected>Patient (Seeking healthcare services)</option>
+                                <option value="DOCTOR">Doctor (General / Specialist Clinician)</option>
+                                <option value="NURSE">Home Nurse (Post-operative / Skilled Nursing)</option>
+                                <option value="CAREGIVER">Family Caregiver (Support linked patient)</option>
+                                <option value="PHARMACY">Pharmacy (Medicine Inventory Partner)</option>
+                                <option value="AMBULANCE">Ambulance Provider (Emergency & transit fleet)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label small fw-semibold">Full Legal Name</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="e.g. Alice Smith / Dr. Rajesh" required>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label for="email" class="form-label small fw-semibold">Email Address</label>
+                                <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label small fw-semibold">Contact Phone</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="+91 98765 43210" required>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label for="password" class="form-label small fw-semibold">Password</label>
+                                <input type="password" class="form-control" id="password" placeholder="Min 6 characters" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="confirmPassword" class="form-label small fw-semibold">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Repeat password" required>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-8">
+                                <label for="address" class="form-label small fw-semibold">Residential / Clinic Address</label>
+                                <input type="text" class="form-control" id="address" placeholder="Flat 4B, Green Park" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="city" class="form-label small fw-semibold">City</label>
+                                <input type="text" class="form-control" id="city" placeholder="New Delhi" required>
+                            </div>
+                        </div>
+
+                        <!-- Provider-specific dynamic fields -->
+                        <div id="provider-specific-fields" class="p-3 bg-light rounded-3 mb-3 border d-none">
+                            <h6 class="fw-bold small text-primary mb-2"><i class="bi bi-award me-1"></i> Professional Credentials</h6>
+                            <div class="mb-2">
+                                <label for="specialization" class="form-label small">Specialization / Domain</label>
+                                <input type="text" class="form-control form-control-sm" id="specialization" placeholder="e.g. Cardiology, Critical Care, Wound Management">
+                            </div>
+                            <div>
+                                <label for="qualifications" class="form-label small">Medical Qualifications & License</label>
+                                <input type="text" class="form-control form-control-sm" id="qualifications" placeholder="e.g. MBBS, MD, B.Sc Nursing, Reg # MCI-10492">
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                            <label class="form-check-label small text-muted" for="termsCheck">
+                                I agree to the <a href="#" class="text-primary text-decoration-none">Terms of Service</a> and acknowledge this is an academic major project prototype.
+                            </label>
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary-custom">
+                                <i class="bi bi-check-circle me-1"></i> Register Account
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-3 pt-3 border-top">
+                        <p class="small text-muted mb-0">Already registered? <a href="login.html" class="text-primary text-decoration-none">Sign In Here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

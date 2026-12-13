@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works – InstaAid Matching Framework</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-heart-pulse-fill text-danger fs-3"></i>
+                <span>InstaAid</span>
+            </a>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="how-it-works.html">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3"><a href="login.html" class="btn btn-outline-custom me-2">Sign In</a></li>
+                    <li class="nav-item"><a href="register.html" class="btn btn-primary-custom">Get Started</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-5 bg-white border-bottom">
+        <div class="container text-center">
+            <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-2 rounded-pill mb-2">Research Methodology</span>
+            <h1 class="fw-bold">How The Matching Engine Works</h1>
+            <p class="text-muted max-w-600 mx-auto">An availability-aware, 7-step constraint satisfaction and multi-criteria ranking algorithm.</p>
+        </div>
+    </section>
+
+    <!-- 7-Step Pipeline Walkthrough -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card p-4 rounded-4 shadow-sm border mb-4">
+                        <h4 class="fw-bold mb-4 text-dark"><i class="bi bi-cpu-fill text-primary me-2"></i>The 7-Step Intelligent Matching Pipeline</h4>
+
+                        <div class="timeline-step mb-4 pb-3 border-bottom">
+                            <span class="badge bg-primary text-white mb-2">Step 1</span>
+                            <h6 class="fw-bold">Requirement Identification</h6>
+                            <p class="text-muted small mb-0">The patient inputs their requested service (e.g. <code>HOME_NURSE</code>), essential clinical skills (e.g. <code>wound_dressing</code>, <code>catheter_care</code>), patient GPS coordinates or service sector, and requested appointment date/time slot.</p>
+                        </div>
+
+                        <div class="timeline-step mb-4 pb-3 border-bottom">
+                            <span class="badge bg-primary text-white mb-2">Step 2</span>
+                            <h6 class="fw-bold">Service & Qualification Hard Filtering</h6>
+                            <p class="text-muted small mb-0">The engine retrieves providers of the requested service type and checks the provider's verified skills. Any provider missing even one required skill is strictly eliminated. Unqualified providers are never presented as eligible.</p>
+                        </div>
+
+                        <div class="timeline-step mb-4 pb-3 border-bottom">
+                            <span class="badge bg-primary text-white mb-2">Step 3</span>
+                            <h6 class="fw-bold">Availability & Double-Booking Elimination</h6>
+                            <p class="text-muted small mb-0">The system checks the provider's active weekly roster and filters out providers who have existing non-cancelled bookings overlapping the requested time window.</p>
+                        </div>
+
+                        <div class="timeline-step mb-4 pb-3 border-bottom">
+                            <span class="badge bg-primary text-white mb-2">Step 4</span>
+                            <h6 class="fw-bold">Geographic Coverage Boundary Check</h6>
+                            <p class="text-muted small mb-0">Checks if the patient's location falls within the provider's active service coverage zone (maximum operating radius, e.g. 15 km). Providers outside coverage are excluded.</p>
+                        </div>
+
+                        <div class="timeline-step mb-4 pb-3 border-bottom">
+                            <span class="badge bg-primary text-white mb-2">Step 5</span>
+                            <h6 class="fw-bold">Haversine Great-Circle Distance Calculation</h6>
+                            <p class="text-muted small mb-0">
+                                Evaluates exact spherical distance:
+                                <code>d = 2r × arcsin(√(sin²(Δφ/2) + cos(φ₁)cos(φ₂)sin²(Δλ/2)))</code>
+                                where φ is latitude and λ is longitude.
+                            </p>
+                        </div>
+
+                        <div class="timeline-step mb-4 pb-3 border-bottom">
+                            <span class="badge bg-primary text-white mb-2">Step 6</span>
+                            <h6 class="fw-bold">Multi-Criteria Ranking</h6>
+                            <p class="text-muted small mb-0">
+                                The remaining eligible candidates are ranked using a multi-factor score:
+                                <code>Score = 0.40 × (1 - d/d_max) + 0.25 × Slot_Fit + 0.20 × (Rating/5) + 0.15 × Experience_Norm</code>.
+                            </p>
+                        </div>
+
+                        <div class="timeline-step">
+                            <span class="badge bg-success text-white mb-2">Step 7</span>
+                            <h6 class="fw-bold">Transparent Match Explanation Generation</h6>
+                            <p class="text-muted small mb-0">
+                                For each ranked provider, the system produces human-readable facts:
+                                <em>"Recommended because this nurse is available at 5:00 PM, serves your area, has verified wound_dressing skills, and is located 2.1 km away."</em>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Backup Provider Reassignment Workflow -->
+                    <div class="card p-4 rounded-4 shadow-sm border">
+                        <h4 class="fw-bold mb-3 text-dark"><i class="bi bi-arrow-repeat text-warning me-2"></i>Emergency Backup Reassignment Workflow</h4>
+                        <p class="text-muted small">
+                            When an unforeseen event forces a booked provider to cancel, InstaAid avoids abandoning the patient:
+                        </p>
+                        <ol class="small text-muted mb-3">
+                            <li>Booking status immediately shifts to <code>REASSIGNMENT_REQUIRED</code>.</li>
+                            <li>The backend re-runs the 7-step matching engine using the original booking requirements.</li>
+                            <li>A ranked list of alternative available providers is presented to the patient.</li>
+                            <li>The patient reviews and confirms their preferred replacement.</li>
+                            <li>The booking is confirmed under the replacement provider with complete audit trail persistence.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container text-center text-muted small">
+            © 2026 InstaAid Healthcare Coordination Platform. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+</body>
+</html>

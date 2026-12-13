@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Support – InstaAid Platform</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-heart-pulse-fill text-danger fs-3"></i>
+                <span>InstaAid</span>
+            </a>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3"><a href="login.html" class="btn btn-outline-custom me-2">Sign In</a></li>
+                    <li class="nav-item"><a href="register.html" class="btn btn-primary-custom">Get Started</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-5 bg-white border-bottom">
+        <div class="container text-center">
+            <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-2 rounded-pill mb-2">Support & Partnerships</span>
+            <h1 class="fw-bold">Contact InstaAid</h1>
+            <p class="text-muted max-w-600 mx-auto">Have questions about clinical provider onboarding or research integration? Reach out to our team.</p>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <h4 class="fw-bold mb-3">Get in Touch</h4>
+                    <p class="text-muted small">We welcome clinical partners, healthcare research institutions, and users seeking assistance with the platform prototype.</p>
+
+                    <div class="d-flex flex-column gap-3 mt-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-3 p-3 bg-light text-primary"><i class="bi bi-geo-alt fs-4"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Academic Project Lab</h6>
+                                <p class="text-muted small mb-0">Department of Computer Science & Engineering</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-3 p-3 bg-light text-primary"><i class="bi bi-envelope fs-4"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Email Support</h6>
+                                <p class="text-muted small mb-0">support@instaaid.org / majorproject@cse.edu</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-3 p-3 bg-light text-primary"><i class="bi bi-telephone fs-4"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Coordination Helpline</h6>
+                                <p class="text-muted small mb-0">+91 11-4000-AID (9:00 AM – 8:00 PM IST)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card p-4 rounded-4 shadow-sm border">
+                        <h5 class="fw-bold mb-3">Send a Message</h5>
+                        <form onsubmit="handleContactSubmit(event)">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Your Name</label>
+                                    <input type="text" class="form-control" required placeholder="Alice Smith">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Email Address</label>
+                                    <input type="email" class="form-control" required placeholder="alice@example.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Subject</label>
+                                    <input type="text" class="form-control" required placeholder="Provider Partnership / Feedback">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Message</label>
+                                    <textarea class="form-control" rows="4" required placeholder="Write your message here..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container text-center text-muted small">
+            © 2026 InstaAid Healthcare Coordination Platform. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast('Thank you for contacting InstaAid! We will respond promptly.', 'success');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
