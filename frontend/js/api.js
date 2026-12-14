@@ -2,7 +2,11 @@
  * InstaAid Frontend API Client and State Manager
  */
 
-const API_BASE_URL = 'http://localhost:8080/api';
+const configuredApiBaseUrl = window.INSTAAID_API_BASE_URL;
+const isLocalDevelopment = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const API_BASE_URL = (configuredApiBaseUrl || (isLocalDevelopment
+    ? 'http://localhost:8080/api'
+    : 'https://instaaid-backend.onrender.com/api')).replace(/\/+$/, '');
 
 const Storage = {
     TOKEN_KEY: 'instaaid_token',

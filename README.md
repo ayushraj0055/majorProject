@@ -45,21 +45,41 @@ mvn spring-boot:run
 
 ## Database configuration
 
-Set environment variables if needed:
+Set the environment variables listed in `.env.example` before starting the backend. The application
+requires `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, and `JWT_SECRET`; `.env` files are not loaded
+automatically by Spring Boot.
 
 ```bash
-export DB_USERNAME=root
-export DB_PASSWORD=root
-export JWT_SECRET=your-secret-key
+export PORT=8080
+export DB_URL='jdbc:mysql://localhost:3306/instaaid_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
+export DB_USERNAME=your_mysql_username
+export DB_PASSWORD=your_mysql_password
+export JWT_SECRET='generate-a-random-secret-of-at-least-32-characters'
 ```
 
 On Windows PowerShell:
 
 ```powershell
-$env:DB_USERNAME="root"
-$env:DB_PASSWORD="root"
-$env:JWT_SECRET="your-secret-key"
+$env:PORT="8080"
+$env:DB_URL="jdbc:mysql://localhost:3306/instaaid_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+$env:DB_USERNAME="your_mysql_username"
+$env:DB_PASSWORD="your_mysql_password"
+$env:JWT_SECRET="generate-a-random-secret-of-at-least-32-characters"
 ```
+
+## Render deployment
+
+Create a Render Web Service using the repository root as the Docker build context and the root
+`Dockerfile`. Add `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, and `JWT_SECRET` as Render environment
+variables. `DB_URL` must be the JDBC URL for a MySQL 8.0 database; run
+`database/schema.sql` against that database before starting the service. The app uses the Render
+`PORT` value when provided. Hibernate remains configured with `ddl-auto=update` to preserve the
+existing schema initialization behavior. Set the Render health check path to `/api/health`.
+
+The frontend uses `https://instaaid-backend.onrender.com/api` in production and
+`http://localhost:8080/api` on localhost. If the Render service is named differently, set
+`window.INSTAAID_API_BASE_URL` to its `/api` URL before `js/api.js` loads. CORS is restricted to the
+deployed Vercel frontend URL and local frontend development origins.
 
 ## Demo providers
 

@@ -1,0 +1,14 @@
+.git
+.github
+.vscode
+.idea
+frontend
+database
+backend/target
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
